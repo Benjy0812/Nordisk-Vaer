@@ -19,9 +19,7 @@ async function getWeather() {
   infoCard.textContent = 'Henter vær'
   infoCard.hidden = false
 
-  // If error card is visible hide
   errorCard.hidden = true
-  // If weather is visible hide
   document.getElementById('weather-info').hidden = true
 
   try {
