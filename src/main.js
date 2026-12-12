@@ -1,5 +1,5 @@
 import { fetchWeather, getLocation } from './api.js'
-import { getCordsFromLocation } from './state.js'
+import { getCordsFromLocation } from './location.js'
 import {
   capitalizeFirstLetter,
   disableUi,
