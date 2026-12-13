@@ -1,3 +1,5 @@
+import { symbolToText } from './symbols.js'
+
 let air_temperature = null
 
 // Capitalizes string passed, first letter is uppercase and rest is lowercase
@@ -56,7 +58,8 @@ export function displayCurrentWeather(data) {
     `Skyer: ${cloud_area_fraction} %`
   document.getElementById('wind').textContent =
     `Vind: ${wind_speed} m/s fra ${wind_from_direction}°`
-  document.getElementById('symbol').textContent = `Vær: ${symbolCode}`
+  document.getElementById('symbol').textContent =
+    `Vær: ${symbolToText(symbolCode)}`
 
   const canvas = document.getElementById('arrow')
   const ctx = canvas.getContext('2d')

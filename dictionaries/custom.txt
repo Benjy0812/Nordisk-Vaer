@@ -19,3 +19,4 @@ partlycloudy
 geolocation
 uppercases
 Værikoner
+Clearsky
