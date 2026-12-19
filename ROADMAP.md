@@ -8,22 +8,17 @@ Nordisk Vær is a small weather website that retrieves real forecast data and pr
 
 ## Current Status
 
-Reviewed 2026-10-04. Search works end to end for a valid location such as Tromsø, showing temperature, pressure, humidity, cloud cover, wind, and the raw weather symbol. Errors are inline and in Norwegian, and the interface is keyboard usable.
-
-Fixed since 2026-08-21:
-
-- Placeholder values no longer appear before the first search; an initial message prompts the user instead.
-- Invalid and empty searches show an inline error rather than a JavaScript alert.
-- The location name and results are only updated after a successful response, so no stale data appears under a new name.
-- Interface language is consistent Norwegian, including the wind direction label and licensing text.
-- Both form fields have visible labels, and the form submits with the Enter key.
+Reviewed 2026-12-19 against Linear. Search works end to end, with loading feedback, specific Norwegian error messages, readable weather descriptions, and a Celsius/Fahrenheit switch. Milestone 1 is done; milestones 2–6 are in progress.
 
 Still open:
 
-- Raw weather codes such as `partlycloudy_day` are shown to the user.
-- No loading state or disabled button while a request runs.
-- API failures all show one generic message rather than a specific cause.
-- Weather values lack a strong visual hierarchy, and layout is untested at mobile width.
+- No weather icon, compass directions, forecast time, or last updated time.
+- Missing measurements are not handled.
+- Keyboard focus visibility and contrast are not finished.
+- Weather values lack a strong visual hierarchy, and mobile and desktop layouts are unverified.
+- Tests are incomplete, and no GitHub Actions workflow exists.
+- The README lacks a screenshot, live link, known limitations, and learning sections. There is no v1.0.0 release.
+- The unit selector gets a new listener on every search (BEN-116).
 
 ## Version 1.0
 
@@ -36,14 +31,14 @@ Goal: valid and invalid searches must always leave the interface in a truthful s
 - [x] Do not display placeholder weather measurements before data is available.
 - [x] Show an initial message such as `Søk etter et sted for å se været`.
 - [x] Validate that the location input is not empty.
-- [ ] Show a loading state while a request is running.
-- [ ] Disable the search button while a request is running.
+- [x] Show a loading state while a request is running.
+- [x] Disable the search button while a request is running.
 - [x] Update the displayed location only after a successful response.
 - [x] Replace the JavaScript alert with an inline error message.
 - [x] Never show old weather data under a new or invalid location name.
-- [ ] Handle an unavailable network connection.
-- [ ] Handle unsuccessful responses from the location or weather service.
-- [ ] Return the interface to a usable state after success or failure.
+- [x] Handle an unavailable network connection.
+- [x] Handle unsuccessful responses from the location or weather service.
+- [x] Return the interface to a usable state after success or failure.
 - [x] Ensure expected failures do not create unhandled console errors.
 
 Completion check:
@@ -57,15 +52,15 @@ Completion check:
 
 Goal: users should not need to understand API field names or codes.
 
-- [ ] Convert weather codes such as `partlycloudy_day` into readable Norwegian.
+- [x] Convert weather codes such as `partlycloudy_day` into readable Norwegian.
 - [ ] Add a suitable weather icon or visual indicator.
 - [ ] Convert wind degrees into compass directions such as `N`, `NØ`, `Ø`, and `SØ`.
 - [ ] Keep the exact wind degrees available where useful.
 - [ ] Display the time associated with the forecast.
 - [ ] Display when the information was last updated.
-- [ ] Verify that pressure, humidity, cloud cover, and wind use the correct units.
-- [ ] Verify Celsius-to-Fahrenheit conversion with known example values.
-- [ ] Make unit changes update all relevant displayed values consistently.
+- [x] Verify that pressure, humidity, cloud cover, and wind use the correct units.
+- [x] Verify Celsius-to-Fahrenheit conversion with known example values.
+- [x] Make unit changes update all relevant displayed values consistently.
 - [ ] Avoid showing values that are missing from the response.
 
 Completion check:
@@ -84,9 +79,7 @@ Goal: the site should be understandable and usable with a keyboard and assistive
 - [x] Fix the Norwegian licensing text spelling.
 - [x] Add a visible `<label>` connected to the location input.
 - [x] Give the unit selector an accessible label.
-- [ ] Ensure the error and loading messages can be announced by screen readers.
-      Error text already uses `role="alert"`. Loading announcements need the
-      loading state first.
+- [x] Ensure the error and loading messages can be announced by screen readers.
 - [x] Allow the form to be submitted with the Enter key.
 - [ ] Keep keyboard focus visible.
 - [ ] Check text and control contrast.
@@ -109,7 +102,7 @@ Goal: the interface should look intentional without becoming visually complicate
 - [ ] Make the search form easy to use on narrow screens.
 - [ ] Keep content at a readable maximum width on large screens.
 - [ ] Reduce unnecessary empty space.
-- [ ] Make loading, success, and error states visually distinct.
+- [x] Make loading, success, and error states visually distinct.
 - [x] Keep MET attribution and licensing readable without dominating the page.
 - [ ] Test at approximately 390 px mobile width.
 - [ ] Test at a common desktop width.
@@ -124,16 +117,16 @@ Completion check:
 
 Goal: important behavior should be repeatable and verifiable.
 
-- [ ] Separate important data conversion from DOM updates where practical.
-- [ ] Add tests for Celsius-to-Fahrenheit conversion.
+- [x] Separate important data conversion from DOM updates where practical.
+- [x] Add tests for Celsius-to-Fahrenheit conversion.
 - [ ] Add tests for wind-degree-to-direction conversion.
 - [ ] Add tests for readable weather descriptions.
 - [ ] Add tests for missing or malformed data.
-- [ ] Add linting. Formatting already runs through Prettier.
+- [x] Add linting and formatting.
 - [x] Add a production build command.
 - [x] Add a spell check that catches wrong Norwegian in the interface.
 - [x] Add a test runner and a first test for location name formatting.
-- [ ] Chain format, spell, test and build into one `check` command, so a red
+- [x] Chain format, spell, test and build into one `check` command, so a red
       test cannot pass unnoticed in a build.
 - [ ] Add a GitHub Actions workflow that runs the relevant checks.
 - [ ] Confirm the deployed site is built from a passing revision.
@@ -169,10 +162,10 @@ Version 1.0 is done only when all of these statements are true:
 - [x] A valid location displays current weather.
 - [x] Empty and invalid locations display useful inline feedback.
 - [x] The interface never associates stale data with a different location.
-- [ ] Loading and failure states work correctly.
+- [x] Loading and failure states work correctly.
 - [x] Expected user errors produce no unhandled console errors.
-- [ ] Weather descriptions are readable rather than raw API codes.
-- [ ] Celsius and Fahrenheit values are correct.
+- [x] Weather descriptions are readable rather than raw API codes.
+- [x] Celsius and Fahrenheit values are correct.
 - [x] Interface language is consistent.
 - [x] The main flow works with a keyboard.
 - [ ] Mobile and desktop layouts work.
@@ -210,4 +203,4 @@ These ideas should wait until after version 1.0:
 
 ## Next Action
 
-> Handle unsuccessful API responses specifically: distinguish a location lookup failure from a weather failure and from being offline, so the inline message says what actually went wrong instead of a generic apology.
+> Do not present missing weather measurements as zero or `undefined` (BEN-57).
