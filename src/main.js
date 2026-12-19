@@ -55,7 +55,7 @@ async function getWeather() {
     if (err?.message === 'NetworkError') {
       errorCard.textContent = 'Sjekk nettverk'
     } else if (err?.message === 'Failed to get location') {
-      errorCard.textContent = 'Kunne ikke søke opp stedet'
+      errorCard.textContent = 'Kunne ikke søke opp lokasjonen'
     } else if (err?.message === 'Failed to fetch weather') {
       errorCard.textContent = 'Kunne ikke hente været'
     } else {
