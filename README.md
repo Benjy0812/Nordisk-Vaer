@@ -9,10 +9,10 @@ En enkel SPA nettside som henter værdata fra MET Norway og viser dem på en ove
 - Bytt mellom Celsius og Fahrenheit uten å søke på nytt
 - Vindretningspil på canvas
 - Feilmeldinger vises inline, og ingen falske data før første søk
+- Se<> hvilken type vær
 
 ## planlagt
 
-- Lesbare værtyper
 - Værikoner
 - Kompassretninger
 - Tidspunktet varselet gjelder for og når været var sist oppdatert
