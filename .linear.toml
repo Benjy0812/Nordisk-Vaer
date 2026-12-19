@@ -1,0 +1,6 @@
+# linear cli
+# https://github.com/schpet/linear-cli
+
+workspace = "benjy08"
+team_id = "BEN"
+issue_sort = "priority"
