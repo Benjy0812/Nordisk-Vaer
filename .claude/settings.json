@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "deny": ["mcp__linear-server"],
+    "ask": [
+      "Bash(bunx --no-install linear issue update:*)",
+      "Bash(bunx --no-install linear issue start:*)",
+      "Bash(bunx --no-install linear issue complete:*)",
+      "Bash(bunx --no-install linear issue cancel:*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bunx --no-install linear skill session-start",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
