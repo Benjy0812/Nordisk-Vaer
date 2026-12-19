@@ -20,3 +20,4 @@ geolocation
 uppercases
 Værikoner
 Clearsky
+schpet
