@@ -7,7 +7,7 @@ model: opus
 # Sync Linear Code
 
 Check Linear issue statuses against what the code actually does, then
-propose the moves. Claude has write access to Linear (`save_issue`), but never
+propose the moves. Claude has write access to Linear (`linear issue update`), but never
 moves an issue without asking first — the user's answer is what authorises the
 change.
 
@@ -16,10 +16,9 @@ add review notes about the code.
 
 ## Inspect
 
-List the project's issues with `mcp__linear-server__list_issues` (`project:
-Nordisk-Vaer`, team `BEN`, `limit` 250, follow `cursor` while `hasNextPage`). Large results get saved to
-a file: extract only id, status, and title with `jq` instead of reading the
-whole dump. Skip completed and canceled issues unless verifying Dones.
+List the project's issues with `bunx --no-install linear issue query --project
+Nordisk-Vaer --team BEN --limit all --json`. If the output is large, extract only
+id, status, and title with `jq`. Skip completed and canceled issues unless verifying Dones.
 
 Read the current code files the issues touch (`src/*.js`, `index.html`).
 Trust the code on disk over issue descriptions and over memory. Use only

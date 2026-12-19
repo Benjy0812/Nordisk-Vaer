@@ -13,19 +13,19 @@ belongs to `learn-by-doing`.
 ## 1. Find the issue
 
 - User named an ID: use it. Never invent IDs.
-- User said "next": list open issues for the project with
-  `mcp__linear-server__list_issues` (`project: Nordisk-Vaer`, exclude
-  completed and canceled). If the result is saved to a file, extract id,
-  priority, status, and title with `jq`. Pick by: In Progress first, then
-  High priority, then quick wins before milestone epics. Offer the top
-  pick plus one alternative; wait for the answer.
+- User said "next": list open issues for the project with this command:
+  `bunx --no-install linear issue query --project Nordisk-Vaer -s triage -s backlog -s unstarted -s started --limit all --json`
+  If the output is large, extract id, priority, status, and title with `jq`.
+  Pick by: In Progress first, then High priority, then quick wins before
+  milestone epics. Offer the top pick plus one alternative; wait for the
+  answer.
 
 ## 2. Read it fully
 
-- `get_issue` (with relations) and `list_comments`. The description is not
-  the whole story; comments often change the scope.
+- `bunx --no-install linear issue view BEN-n --json` (includes comments).
+  The description is not the whole story; comments often change the scope.
 - Check the parent milestone issue (`BEN-30` to `BEN-35`) for context.
-- Check blockers: if a `blockedBy` issue is open, say so and suggest
+- Check blockers: if an open issue blocks it (`inverseRelations`, type `blocks`), say so and suggest
   starting there instead.
 
 ## 3. Look at the code
@@ -48,7 +48,7 @@ Keep it to this shape:
 - **Size** — list the files the full change will touch (from steps 2 and
   3), not only the first step. Big means 3 or more files. Otherwise it is
   small, and the work stays on `main`.
-- **Branch** — only for a big change. Give the issue's `gitBranchName`
+- **Branch** — only for a big change. Give the issue's `branchName`
   from Linear. Create it only after the user says yes, and never on top of
   uncommitted work: check `git status --short` first. If anything is
   modified, offer `smart-commit` or staying on the current branch; never

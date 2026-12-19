@@ -49,7 +49,7 @@ not praise. If their plan is better, say so and use it.
 
 Give the Size line from your plan. For a small change, the work stays on
 `main`; give no branch. For a big change, give the branch name
-(`gitBranchName`). The user creates it with `git switch -c <name>`. Check
+(`branchName`). The user creates it with `git switch -c <name>`. Check
 `git status --short` first. If work is uncommitted, offer `smart-commit`
 or staying on the current branch. Never stash or reset.
 
