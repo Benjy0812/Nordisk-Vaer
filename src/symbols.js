@@ -41,7 +41,7 @@ export const symbolCodes = [
   'snowandthunder',
   'heavysnowandthunder',
   'fog',
-  'Unknown'
+  'Unknown',
 ]
 
 export const symbolTexts = [
@@ -86,7 +86,7 @@ export const symbolTexts = [
   'Snø og torden',
   'Kraftig snø og torden',
   'Tåke',
-  'Ukjent'
+  'Ukjent',
 ]
 
 export function symbolToText(code) {
