@@ -45,7 +45,6 @@ async function getWeather() {
     document.getElementById('location-title').textContent =
       capitalizeFirstLetter(locationName)
     displayCurrentWeather(weatherData)
-    setupTempToggle()
     document.getElementById('initial-message').hidden = true
     infoCard.hidden = true
     document.getElementById('weather-info').hidden = false
@@ -72,3 +71,5 @@ document.getElementById('weather-form').addEventListener('submit', (event) => {
   event.preventDefault()
   void getWeather()
 })
+
+setupTempToggle()

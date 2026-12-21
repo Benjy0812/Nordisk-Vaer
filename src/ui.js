@@ -26,6 +26,9 @@ export function enableUi() {
 export function setupTempToggle() {
   const tempToggle = document.getElementById('temp-toggle')
   tempToggle.addEventListener('change', () => {
+    if (air_temperature === null) {
+      return
+    }
     updateTemperature(air_temperature)
   })
 }
