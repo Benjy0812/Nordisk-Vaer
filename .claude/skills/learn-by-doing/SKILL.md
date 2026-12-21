@@ -99,8 +99,6 @@ Rotate through these, do not run the same one every time:
 
 - `bun run build` — the project compiles
 - `bun test` — tests pass
-- `bun run check` — build, tests, eslint, cspell and prettier in one go
-- `bun run format:check` — formatting is clean
 - Reload the page and look for a specific, observable change
 - DevTools console — no new errors
 - Keyboard-only pass — tab to the control, press Enter
@@ -109,6 +107,10 @@ Rotate through these, do not run the same one every time:
 
 The last two matter most. Predict-then-check is how the skill becomes
 theirs rather than yours.
+
+Unfinished work gets a check of whether it works, nothing more. Do not run
+or mention formatting, lint or spelling (`bun run check`, prettier, eslint,
+cspell). Those wait for the commit gate.
 
 ## Handing over the code
 

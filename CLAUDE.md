@@ -10,11 +10,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Working style
 
 - This is a learning project. The user types the code; follow `.claude/skills/learn-by-doing` and do not write finished code into `src/**` or `index.html` unless the change is mechanical.
-- For any commit request, use the `smart-commit` skill.
-- Linear: project `Nordisk-Vaer`, team `BEN`. Never move an issue without a clear yes (see `sync-linear-code`). Use `bunx --no-install linear` (the `linear-cli` skill), not the Linear MCP tools.
+- Linear: project `Nordisk-Vaer`, team `BEN`. Never move an issue without a clear yes. Use `bunx --no-install linear` (the `linear-cli` skill), not the Linear MCP tools.
 - Discuss until "go". In a discussion, propose, compare options and refine wording. Do not edit files until the user says "go" (or gives a direct order such as "add", "fix", "commit"). This includes mechanical changes.
 - Less is more. Prefer the smallest clear solution, in hints and in your own edits. After each task, check your work for complexity that crept in. If you find some, say so and propose one small change to `CLAUDE.md` or a skill that prevents it next time.
-- Fresh-eyes review. Run it when a mistake is likely or costly: new or changed rules in a skill or `CLAUDE.md`, changes to `src/**` or `index.html`, or edits across several files. Skip it for typos and small wording fixes. Start one subagent on the `haiku` model. Give it only `git diff` and the rules in this file. Its job: find bugs, broken rules and unclear text. Report its findings; do not review the user's own code this way (use `learn-by-doing`).
+- Fresh-eyes review. Run it when a mistake is likely or costly: new or changed rules in a skill or `CLAUDE.md`, changes to `src/**` or `index.html`, or edits across several files. Skip it for typos and small wording fixes. Start one subagent on the `haiku` model. Give it only `git diff`, the rules in this file, and any skill the diff changes. Its job: find bugs, broken rules and unclear text. Report its findings; do not review the user's own code this way (use `learn-by-doing`).
 - Skill run log. After each skill run, append an entry to `.claude/skill-logs/<skill>.md`: date, what the user asked, what went wrong or was slow, and any step you did by hand more than once. A step repeated in 3 or more entries is a skill suggestion: add it under `## Suggestions` in that log and tell the user. Skill logs are exempt from the "go" rule; create the folder if it is missing.
 
 ## Communication
